@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desempeño Histórico - Tiempo de Servicio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .header h2 {
+            color: #7f8c8d;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .metric-card {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .metric-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .metric-good {
+            color: #27ae60;
+        }
+        .metric-warning {
+            color: #f39c12;
+        }
+        .specification-line {
+            border-top: 2px dashed #e74c3c;
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        .trend-analysis {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+        }
+        .trend-analysis h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DESEMPEÑO HISTÓRICO DEL MÉTRICO PRIMARIO</h1>
+            <h2>Tiempo Promedio de Servicio - Restaurante La Mesa Dorada</h2>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="historicoChart"></canvas>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Desempeño Actual</h3>
+                <div class="metric-value">28 min</div>
+                <div class="specification-line">
+                    Límite máximo: 20 min
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Desempeño Inicial</h3>
+                <div class="metric-value metric-warning">22 min</div>
+                <div class="specification-line">
+                    (Hace 8 meses)
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Meta del Proyecto</h3>
+                <div class="metric-value metric-good">18 min</div>
+                <div class="specification-line">
+                    Objetivo: 36% reducción
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Límite Óptimo</h3>
+                <div class="metric-value metric-good">15 min</div>
+                <div class="specification-line">
+                    Límite mínimo aceptable: 10 min
+                </div>
+            </div>
+        </div>
+        
+        <div class="trend-analysis">
+            <h3>📊 Análisis de Tendencia</h3>
+            <p><strong>Tendencia:</strong> Incremento sostenido del 27% en los últimos 8 meses (de 22 a 28 minutos)</p>
+            <p><strong>Punto crítico:</strong> El desempeño actual excede en 40% el límite máximo aceptable</p>
+            <p><strong>Impacto:</strong> 60% de las órdenes diarias superan el estándar de 20 minutos</p>
+            <p><strong>Urgencia:</strong> Se requiere intervención inmediata para evitar mayor deterioro</p>
+        </div>
+    </div>
+
+    <script>
+        // Datos históricos del tiempo de servicio
+        const data = {
+            labels: [
+                'Feb 2025', 'Mar 2025', 'Abr 2025', 'May 2025', 
+                'Jun 2025', 'Jul 2025', 'Ago 2025', 'Sep 2025'
+            ],
+            datasets: [{
+                label: 'Tiempo Promedio de Servicio (min)',
+                data: [22, 23, 24, 25, 26, 27, 27.5, 28],
+                borderColor: '#e74c3c',
+                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#e74c3c',
+                pointBorderColor: '#c0392b',
+                pointHoverBackgroundColor: '#c0392b',
+                pointHoverBorderColor: '#a93226',
+                pointRadius: 6,
+                pointHoverRadius: 8
+            }, {
+                label: 'Límite Máximo Aceptable',
+                data: [20, 20, 20, 20, 20, 20, 20, 20],
+                borderColor: '#f39c12',
+                backgroundColor: 'transparent',
+                borderDash: [10, 5],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            }, {
+                label: 'Meta del Proyecto',
+                data: [18, 18, 18, 18, 18, 18, 18, 18],
+                borderColor: '#27ae60',
+                backgroundColor: 'transparent',
+                borderDash: [5, 5],
+                pointRadius: 0,
+                pointHoverRadius: 0
+            }]
+        };
+
+        const config = {
+            type: 'line',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Evolución del Tiempo de Servicio (Últimos 8 Meses)',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        },
+                        color: '#2c3e50'
+                    },
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleColor: '#fff',
+                        bodyColor: '#fff',
+                        borderColor: '#ccc',
+                        borderWidth: 1,
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label + ': ' + context.parsed.y + ' minutos';
+                                if (context.datasetIndex === 0 && context.parsed.y > 20) {
+                                    label += ' ⚠️ FUERA DE ESPECIFICACIÓN';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                },
+                scales: {
+                    x: {
+                        display: true,
+                        title: {
+                            display: true,
+                            text: 'Período',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            color: '#2c3e50'
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        }
+                    },
+                    y: {
+                        display: true,
+                        title: {
+                            display: true,
+                            text: 'Tiempo de Servicio (minutos)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            color: '#2c3e50'
+                        },
+                        min: 10,
+                        max: 35,
+                        grid: {
+                            color: 'rgba(0,0,0,0.1)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value + ' min';
+                            }
+                        }
+                    }
+                },
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                }
+            }
+        };
+
+        // Crear la gráfica
+        const ctx = document.getElementById('historicoChart').getContext('2d');
+        const historicoChart = new Chart(ctx, config);
+
+        // Añadir zona de especificación visual
+        const addSpecificationZone = () => {
+            const canvas = ctx.canvas;
+            const chart = historicoChart;
+            
+            // Dibujar zona fuera de especificación
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, 'rgba(231, 76, 60, 0.2)');
+            gradient.addColorStop(1, 'rgba(231, 76, 60, 0.05)');
+            
+            // La zona se dibuja automáticamente con el fill del dataset principal
+        };
+    </script>
+</body>
+</html>
